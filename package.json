@@ -1,0 +1,58 @@
+{
+  "name": "github-wrapped-3d-studio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "remotion": "remotion studio",
+    "render": "remotion render",
+    "fetch-stats": "tsx scripts/fetch-user-stats.ts",
+    "render:all": "tsx scripts/render-all.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.114.3",
+    "@react-three/fiber": "^8.17.10",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/noise": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "@remotion/player": "4.0.549",
+    "@remotion/preload": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "@remotion/shapes": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "@remotion/web-renderer": "4.0.549",
+    "@remotion/zod-types": "4.0.549",
+    "lucide-react": "^0.469.0",
+    "p-limit": "^6.1.0",
+    "polished": "^4.2.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-spring": "^9.7.3",
+    "remotion": "4.0.549",
+    "three": "^0.169.0",
+    "tsx": "4.7.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.2.42",
+    "@types/react-dom": "^18.2.17",
+    "@types/three": "^0.169.0",
+    "@types/web": "^0.0.125",
+    "@vercel/node": "^3.2.25",
+    "@vitejs/plugin-react": "^4.3.4",
+    "dotenv": "^16.3.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.11"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

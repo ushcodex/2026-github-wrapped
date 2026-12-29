@@ -1,5 +1,7 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { isValidGitHubLogin } from "../src/lib/github-stats.js";
+
+const GITHUB_LOGIN_RE =
+  /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
 
 function getSingleQueryParam(val: string | string[] | undefined): string {
   if (Array.isArray(val)) return val[0] ?? "";
@@ -13,7 +15,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const username = getSingleQueryParam(req.query.username).trim();
-  if (!username || !isValidGitHubLogin(username)) {
+  if (!username || !GITHUB_LOGIN_RE.test(username)) {
     return res.status(400).json({ error: "Invalid GitHub username." });
   }
 

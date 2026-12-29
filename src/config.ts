@@ -1,7 +1,7 @@
 import { zColor } from "@remotion/zod-types";
 import { random } from "remotion/no-react";
 import { z } from "zod";
-import { DEFAULT_YEAR } from "./helpers/year";
+import { DEFAULT_YEAR } from "./helpers/year.js";
 
 export const RAM = 1200;
 export const DISK = 10240;

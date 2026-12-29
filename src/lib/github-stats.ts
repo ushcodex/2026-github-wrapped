@@ -9,13 +9,13 @@ import {
   type Weekday,
   computeCompositionParameters,
   computePlanet,
-} from "../config";
+} from "../config.js";
 import {
   type DeveloperArchetype,
   type MultiYearSummary,
   computeDeveloperArchetype,
   computeMultiYearSummary,
-} from "./archetype";
+} from "./archetype.js";
 
 export const GITHUB_LOGIN_RE =
   /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;

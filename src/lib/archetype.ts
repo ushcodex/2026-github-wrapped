@@ -1,4 +1,4 @@
-import type { ProfileStats } from "../config";
+import type { ProfileStats } from "../config.js";
 
 export type DeveloperArchetype = {
   id:

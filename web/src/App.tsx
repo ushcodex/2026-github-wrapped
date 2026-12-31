@@ -44,7 +44,7 @@ import {
   exportStoryCardImage,
 } from "./lib/exportVideo";
 
-const DEMO_USERS = ["torvalds", "gaearon", "sindresorhus", "octocat"];
+const DEMO_USERS = ["torvalds", "gaearon"];
 
 type YearMode = "trilogy" | "single" | "custom";
 type StageTab =
@@ -171,7 +171,7 @@ export const App: React.FC = () => {
     async (userToLoad: string, yearsToLoad?: number[]) => {
       const clean = userToLoad.trim().replace(/^@/, "");
       if (!clean) {
-        setError("Enter a GitHub username to generate your wrapped.");
+        setError("Enter your GitHub username to generate your Wrapped.");
         return;
       }
       setLoading(true);
@@ -500,18 +500,19 @@ export const App: React.FC = () => {
           </div>
         </div>
         <div className="top-links">
-          {(import.meta.env.VITE_REPO_URL as string | undefined) ? (
-            <a
-              className="pill-link"
-              href={import.meta.env.VITE_REPO_URL as string}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <Github size={15} />
-              Use Template
-              <ExternalLink size={12} />
-            </a>
-          ) : null}
+          <a
+            className="pill-link"
+            href={
+              (import.meta.env.VITE_REPO_URL as string | undefined) ||
+              "https://github.com/ushcodex/2026-github-wrapped"
+            }
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Github size={15} />
+            Use Template
+            <ExternalLink size={12} />
+          </a>
         </div>
       </header>
 
@@ -521,13 +522,14 @@ export const App: React.FC = () => {
           Multi-Year 3D Cinematic Engine
         </div>
         <h1 className="hero-heading">
-          Turn your GitHub era into a{" "}
+          Your GitHub journey as a{" "}
           <span className="hero-gradient">3D video trilogy</span>.
         </h1>
         <p className="hero-copy">
-          Generate custom 3D wrapped films for any single year, a 3-Year Trilogy,
-          or up to a 5-year Evolution Reel. Export MP4 videos and 1080×1920 Story
-          Cards directly in your browser — no login required.
+          Enter your GitHub username to generate your own 3D Wrapped film: a
+          single year, your 3-Year Trilogy, or up to a 5-year Evolution Reel.
+          Export MP4 videos and 1080×1920 Story Cards right in your browser,
+          with no login required.
         </p>
 
         <form
@@ -542,10 +544,11 @@ export const App: React.FC = () => {
             <input
               type="text"
               className="text-input with-icon"
-              placeholder="Enter any GitHub username (e.g. torvalds)"
+              placeholder="Enter your GitHub username"
               value={usernameInput}
               onChange={(e) => setUsernameInput(e.target.value)}
-              aria-label="GitHub username"
+              aria-label="Your GitHub username"
+              autoFocus
             />
           </div>
           <button type="submit" className="btn btn-primary" disabled={loading}>
@@ -557,15 +560,15 @@ export const App: React.FC = () => {
             ) : (
               <>
                 <Sparkles size={16} />
-                Generate Wrapped
+                Generate My Wrapped
               </>
             )}
           </button>
         </form>
 
         <div className="quick-row">
-          <div className="demo-pills">
-            <span>Try:</span>
+          <div className="demo-pills demo-pills-muted">
+            <span>No account handy? Preview an example:</span>
             {DEMO_USERS.map((demo) => (
               <button
                 key={demo}
@@ -1081,21 +1084,58 @@ export const App: React.FC = () => {
       ) : null}
 
       <footer className="footer">
-        <span>
+        <div className="footer-left">
           <Lock size={12} style={{ verticalAlign: "middle", marginRight: 5 }} />
           Privacy-first: BYO GitHub tokens are never stored, cached, or logged.
-        </span>
-        <span>
-          Built on{" "}
+        </div>
+
+        <div className="footer-credit">
+          <span>
+            Created by{" "}
+            <a
+              href="https://usman-psi.vercel.app"
+              target="_blank"
+              rel="noreferrer"
+              className="footer-author"
+            >
+              Usman Shehu Ahmad
+            </a>{" "}
+            ·{" "}
+            <a
+              href="https://github.com/ushcodex"
+              target="_blank"
+              rel="noreferrer"
+            >
+              @ushcodex
+            </a>
+          </span>
+          <a
+            href="https://usman-psi.vercel.app"
+            target="_blank"
+            rel="noreferrer"
+            className="portfolio-btn"
+          >
+            Visit my portfolio ↗
+          </a>
+        </div>
+
+        <div className="footer-right">
+          <a
+            href="https://github.com/ushcodex/2026-github-wrapped"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open-source template
+          </a>{" "}
+          · Built on{" "}
           <a
             href="https://github.com/remotion-dev/github-unwrapped"
             target="_blank"
             rel="noreferrer"
           >
             remotion-dev/github-unwrapped
-          </a>{" "}
-          + Three.js · Open-Source MIT Template
-        </span>
+          </a>
+        </div>
       </footer>
     </div>
   );
